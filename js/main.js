@@ -237,6 +237,32 @@ function setupLeadCard(card, interest) {
       page_url: window.location.href.split('#')[0]
     };
 
+    // Email copy of the lead via FormSubmit. Runs independently of the CRM:
+    // never awaited, errors ignored, so the Sell.Do flow is unaffected.
+    // FormData body keeps it a simple CORS request; keepalive lets it finish
+    // even after the redirect to the thank-you page.
+    try {
+      var mailData = new FormData();
+      mailData.append('Name', name || '-');
+      mailData.append('Phone', normalizedPhone);
+      mailData.append('Email', email || '-');
+      mailData.append('Interest', selectedInterest);
+      mailData.append('UTM Source', leadPayload.utm_source || '-');
+      mailData.append('UTM Medium', leadPayload.utm_medium || '-');
+      mailData.append('UTM Campaign', leadPayload.utm_campaign || '-');
+      mailData.append('Page URL', leadPayload.page_url);
+      mailData.append('_subject', 'New Lead: Prestige Sector 150 (' + selectedInterest + ')');
+      mailData.append('_template', 'table');
+      mailData.append('_captcha', 'false');
+      if (email) mailData.append('_replyto', email);
+      fetch('https://formsubmit.co/ajax/rajiv.legivista@gmail.com', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: mailData,
+        keepalive: true
+      }).catch(function () {});
+    } catch (mailError) {}
+
     try {
       var response = await fetch('/api/lead', {
         method: 'POST',
