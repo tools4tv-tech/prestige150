@@ -255,7 +255,7 @@ function setupLeadCard(card, interest) {
       mailData.append('_template', 'table');
       mailData.append('_captcha', 'false');
       if (email) mailData.append('_replyto', email);
-      fetch('https://formsubmit.co/ajax/rajiv.legivista@gmail.com', {
+      fetch('https://formsubmit.co/ajax/054001a1af8d7937cdefc45f311c30d2', {
         method: 'POST',
         headers: { 'Accept': 'application/json' },
         body: mailData,
