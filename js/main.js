@@ -176,8 +176,16 @@ function setupLeadCard(card, interest) {
     var email = String(data.get('email') || '').trim();
     var selectedInterest = form.dataset.interest || 'Not Sure';
 
+    var phoneDigits = normalizedPhone.replace(/\D/g, '');
+
     if (!normalizedPhone) {
       errors.phone = 'Please enter your phone number.';
+    } else if (
+      !/^[\d\s+()-]+$/.test(normalizedPhone) ||
+      phoneDigits.length < 10 ||
+      phoneDigits.length > 20
+    ) {
+      errors.phone = 'Please enter a valid phone number.';
     }
 
     if (
