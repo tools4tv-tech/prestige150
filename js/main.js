@@ -1,4 +1,4 @@
-/* Prestige Sector 150 — site interactions (plain JavaScript + GSAP) */
+/* Prestige Bougainvillea Gardens — site interactions (plain JavaScript + GSAP) */
 (function () {
   'use strict'
 
@@ -259,7 +259,7 @@ function setupLeadCard(card, interest) {
       mailData.append('UTM Medium', leadPayload.utm_medium || '-');
       mailData.append('UTM Campaign', leadPayload.utm_campaign || '-');
       mailData.append('Page URL', leadPayload.page_url);
-      mailData.append('_subject', 'New Lead: Prestige Sector 150 (' + selectedInterest + ')');
+      mailData.append('_subject', 'New Lead: Prestige Bougainvillea Gardens (' + selectedInterest + ')');
       mailData.append('_template', 'table');
       mailData.append('_captcha', 'false');
       if (email) mailData.append('_replyto', email);
